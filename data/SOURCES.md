@@ -20,14 +20,15 @@ are appended by the fetch script to the "Pull log" section at the bottom.
 Grain: one observation per economy × year × indicator.
  
 ### `VC.IHR.PSRC.P5` — Intentional homicides (per 100,000 people)
-- **Construct (Pinto 2023):** Education → violence
+- **Construct (Pinto 2023):** Education → violence (violencia interna)
 - **Units:** count per 100,000 people
 - **Definition (World Bank):** "An intentional homicide is defined as an unlawful death inflicted upon a person with the intent to cause death or serious injury."
 - **Source organization:** UNODC Research – Data Portal – Intentional Homicide, UN Office on Drugs and Crime (UNODC)
 - **DataBank page:** https://databank.worldbank.org/reports.aspx?source=2&series=VC.IHR.PSRC.P5
 - **API endpoint:** `/country/all/indicator/VC.IHR.PSRC.P5`
+
 ### `SL.TLF.CACT.FE.NE.ZS` — Labor force participation rate, female (% of female population ages 15+), national estimate
-- **Construct (Pinto 2023):** Development → female labor-force participation
+- **Construct (Pinto 2023):** Development → female labor-force participation (tasa de participación de las mujeres en la fuerza laboral productiva)
 - **Units:** percent of female population ages 15+
 - **Definition (World Bank):** "Labor force participation rate is the proportion of the population ages 15 and older that is economically active: all people who supply labor for the production of goods and services during a specified period."
 - **Source organization:** Labour Force Statistics database (LFS), International Labour Organization (ILO), ILOSTAT (https://ilostat.ilo.org/data/bulk/)
@@ -42,16 +43,34 @@ Grain: one observation per economy × year × indicator.
 - **DataBank page:** https://databank.worldbank.org/reports.aspx?source=2&series=SI.POV.GINI
 - **API endpoint:** `/country/all/indicator/SI.POV.GINI`
 ### `NY.GDP.MKTP.CD` — GDP (current US$)
-- **Construct (Pinto 2023):** Development → GDP
+- **Construct (Pinto 2023):** Development → GDP (PIB)
 - **Units:** current US dollars
 - **Definition (World Bank):** "Gross domestic product is the total income earned through the production of goods and services in an economic territory during an accounting period. It can be measured in three different ways: using either the expenditure approach, the income approach, or the production approach. This indicator is expressed in current prices, meaning no adjustment has been made to account for price changes over time. This indicator is expressed in United States dollars."
 - **Source organization:** Country official statistics / National Statistical Organizations & Central Banks; National Accounts data files, OECD; World Bank staff estimates
 - **DataBank page:** https://databank.worldbank.org/reports.aspx?source=2&series=NY.GDP.MKTP.CD
 - **API endpoint:** `/country/all/indicator/NY.GDP.MKTP.CD`
 Full call template: `https://api.worldbank.org/v2/country/all/indicator/{CODE}?format=json&per_page=20000`
+
+### `SP.DYN.TFRT.IN` — Fertility rate, total (births per woman)
+- **Construct (Pinto 2023):** Education → Fertility (Fecundidad)
+- **Units:** Births per woman
+- **Definition (World Bank):** "Total fertility rate represents the number of children that would be born to a woman if she were to live to the end of her childbearing years and bear children in accordance with age-specific fertility rates of the specified year."
+- **Source organization:** World Population Prospects, United Nations ( UN ), publisher: UN Population Division; Statistical databases and publications from national statistical offices, National Statistical Offices ( NSOs ); Demographic Statistics, Eurostat ( ESTAT )
+- **DataBank page:** https://databank.worldbank.org/data/reports.aspx?source=2&series=SP.DYN.TFRT.IN&country=
+- **API endpoint:** `/country/all/indicator/SP.DYN.TFRT.IN`
+
+### `GB.XPD.RSDV.GD.ZS` — Research and development expenditure (% of GDP)
+- **Construct (Pinto 2023):** Education → R&D expenditure (Gasto en investigación y desarrollo)
+- **Units:** % of GDP
+- **Definition (World Bank):** "Gross domestic expenditures on research and development (R&D), expressed as a percent of GDP. They include both capital and current expenditures in the four main sectors: Business enterprise, Government, Higher education and Private non-profit. R&D covers basic research, applied research, and experimental development."
+- **Source organization:** Stat Bulk Data Download Service, UN Educational, Scientific and Cultural Organization ( UNESCO ), uri: databrowser.uis.unesco.org/resources/bulk, publisher: UNESCO Institute for Statistics ( UIS ), date accessed: 2025-03-26, date published: 2025-02
+- **DataBank page:** https://databank.worldbank.org/reports.aspx?source=2&type=metadata&series=GB.XPD.RSDV.GD.ZS
+- **API endpoint:** `/country/all/indicator/GB.XPD.RSDV.GD.ZS`
+
+
+Full call template: `https://api.worldbank.org/v2/country/all/indicator/{CODE}?format=json&per_page=20000`
  
 **Additional indicators in the Pinto (2023) set, not yet sourced:** schooling / escolarización,
-fertility, R&D investment. Series codes to be added to this file as they are selected.
  
 ---
  
@@ -81,3 +100,6 @@ Reference records:
 _Appended by `fetch_worldbank.py` on each run. Empty until the first pull._
  
 <!-- e.g.: - **NY.GDP.MKTP.CD** (gdp_current_usd) — accessed YYYY-MM-DD — N rows, M economies, years A–B, K non-null — `file.csv` — source: <url> -->
+
+
+https://data.worldbank.org/indicator/SP.DYN.TFRT.IN
